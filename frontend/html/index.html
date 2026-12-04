@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="MedInsight AI - Explainable Clinical Decision Support System"
+    >
+
+    <title>MedInsight AI | Clinical Decision Support</title>
+
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ==============================
+         SIDEBAR
+    =============================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+
+        <!-- Logo -->
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                <i class="bi bi-heart-pulse-fill"></i>
+            </div>
+
+            <div class="brand-text">
+                <h4>Med<span>Insight</span></h4>
+                <small>AI Clinical System</small>
+            </div>
+
+        </div>
+
+
+        <!-- Navigation -->
+
+        <div class="navigation">
+
+
+            <p class="menu-label">
+                MAIN
+            </p>
+
+
+            <a href="#" class="nav-item active">
+
+                <i class="bi bi-grid-1x2-fill"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="#" class="nav-item">
+
+                <i class="bi bi-people"></i>
+
+                <span>Patients</span>
+
+            </a>
+
+
+            <a href="#" class="nav-item">
+
+                <i class="bi bi-file-earmark-medical"></i>
+
+                <span>Medical Reports</span>
+
+            </a>
+
+
+            <a href="#" class="nav-item">
+
+                <i class="bi bi-capsule"></i>
+
+                <span>Medications</span>
+
+            </a>
+
+
+            <a href="#" class="nav-item">
+
+                <i class="bi bi-shield-exclamation"></i>
+
+                <span>Drug Interactions</span>
+
+            </a>
+
+
+            <a href="#" class="nav-item">
+
+                <i class="bi bi-graph-up-arrow"></i>
+
+                <span>Risk Prediction</span>
+
+            </a>
+
+
+            <p class="menu-label hospital-label">
+                HOSPITAL
+            </p>
+
+
+            <a href="#" class="nav-item">
+
+                <i class="bi bi-calendar2-check"></i>
+
+                <span>Appointments</span>
+
+            </a>
+
+
+            <a href="#" class="nav-item">
+
+                <i class="bi bi-hospital"></i>
+
+                <span>Bed Management</span>
+
+            </a>
+
+
+            <a href="#" class="nav-item">
+
+                <i class="bi bi-truck-front"></i>
+
+                <span>Ambulance</span>
+
+            </a>
+
+
+            <p class="menu-label hospital-label">
+                SYSTEM
+            </p>
+
+
+            <a href="#" class="nav-item">
+
+                <i class="bi bi-clock-history"></i>
+
+                <span>Audit History</span>
+
+            </a>
+
+
+            <a href="#" class="nav-item">
+
+                <i class="bi bi-gear"></i>
+
+                <span>Settings</span>
+
+            </a>
+
+        </div>
+
+
+        <!-- Sidebar Bottom -->
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+
+                <div class="help-icon">
+
+                    <i class="bi bi-question-circle"></i>
+
+                </div>
+
+                <div>
+
+                    <strong>Need Help?</strong>
+
+                    <small>Contact support</small>
+
+                </div>
+
+            </div>
+
+
+            <a href="#" class="logout">
+
+                <i class="bi bi-box-arrow-left"></i>
+
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ==============================
+         MAIN CONTENT
+    =============================== -->
+
+    <main class="main-content">
+
+
+        <!-- ==============================
+             TOP HEADER
+        =============================== -->
+
+        <header class="topbar">
+
+
+            <button
+                class="mobile-menu"
+                id="mobileMenu"
+                type="button"
+            >
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+
+            <!-- Search -->
+
+            <div class="search-container">
+
+                <i class="bi bi-search"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search patients, reports, medicines..."
+                >
+
+            </div>
+
+
+            <!-- Header Right -->
+
+            <div class="header-right">
+
+
+                <!-- Notification -->
+
+                <button
+                    class="notification-btn"
+                    id="notificationBtn"
+                    type="button"
+                >
+
+                    <i class="bi bi-bell"></i>
+
+                    <span class="notification-dot"></span>
+
+                </button>
+
+
+                <!-- Divider -->
+
+                <div class="header-divider"></div>
+
+
+                <!-- Profile -->
+
+                <div class="profile">
+
+                    <div class="profile-avatar">
+                        RK
+                    </div>
+
+                    <div class="profile-details">
+
+                        <strong>Dr. Rahul Kumar</strong>
+
+                        <span>Clinical Specialist</span>
+
+                    </div>
+
+                    <i class="bi bi-chevron-down profile-arrow"></i>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ==============================
+             DASHBOARD
+        =============================== -->
+
+        <section class="dashboard">
+
+
+            <!-- Page Header -->
+
+            <div class="page-header">
+
+                <div>
+
+                    <div class="breadcrumb">
+                        Dashboard
+                    </div>
+
+                    <h1>
+                        Good Morning, Doctor
+                        <span>👋</span>
+                    </h1>
+
+                    <p>
+                        Monitor patients, clinical insights and hospital
+                        operations from one place.
+                    </p>
+
+                </div>
+
+
+                <div class="page-date">
+
+                    <i class="bi bi-calendar3"></i>
+
+                    <span>05 October 2026</span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ==============================
+                 STATISTICS
+            =============================== -->
+
+            <div class="stats-grid">
+
+
+                <!-- Patients -->
+
+                <div class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon blue">
+
+                            <i class="bi bi-people-fill"></i>
+
+                        </div>
+
+                        <span class="stat-change positive">
+
+                            <i class="bi bi-arrow-up"></i>
+
+                            8.2%
+
+                        </span>
+
+                    </div>
+
+                    <h2>248</h2>
+
+                    <p>Active Patients</p>
+
+                    <span class="stat-description">
+                        Compared with last month
+                    </span>
+
+                </div>
+
+
+                <!-- Reports -->
+
+                <div class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon purple">
+
+                            <i class="bi bi-file-medical-fill"></i>
+
+                        </div>
+
+                        <span class="stat-change positive">
+
+                            <i class="bi bi-arrow-up"></i>
+
+                            12.4%
+
+                        </span>
+
+                    </div>
+
+                    <h2>36</h2>
+
+                    <p>Reports Analyzed</p>
+
+                    <span class="stat-description">
+                        AI-assisted analysis
+                    </span>
+
+                </div>
+
+
+                <!-- Risk -->
+
+                <div class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon orange">
+
+                            <i class="bi bi-activity"></i>
+
+                        </div>
+
+                        <span class="stat-change warning">
+
+                            4 Alerts
+
+                        </span>
+
+                    </div>
+
+                    <h2>12</h2>
+
+                    <p>Patients at Risk</p>
+
+                    <span class="stat-description">
+                        Require closer monitoring
+                    </span>
+
+                </div>
+
+
+                <!-- Appointments -->
+
+                <div class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon green">
+
+                            <i class="bi bi-calendar-check-fill"></i>
+
+                        </div>
+
+                        <span class="stat-change positive">
+
+                            Today
+
+                        </span>
+
+                    </div>
+
+                    <h2>18</h2>
+
+                    <p>Appointments</p>
+
+                    <span class="stat-description">
+                        Scheduled for today
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ==============================
+                 AI + QUICK ACTIONS
+            =============================== -->
+
+            <div class="content-grid">
+
+
+                <!-- AI Risk -->
+
+                <div class="dashboard-card ai-risk-card">
+
+
+                    <div class="card-header">
+
+                        <div class="card-title">
+
+                            <div class="card-title-icon blue-bg">
+
+                                <i class="bi bi-stars"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h3>AI Patient Risk Overview</h3>
+
+                                <p>
+                                    Explainable risk analysis
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <button class="more-btn">
+
+                            <i class="bi bi-three-dots"></i>
+
+                        </button>
+
+                    </div>
+
+
+
+                    <div class="risk-content">
+
+
+                        <div class="risk-score">
+
+                            <div class="score-ring">
+
+                                <div>
+
+                                    <strong>82</strong>
+
+                                    <span>/100</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="risk-status">
+                                Overall Stable
+                            </div>
+
+                        </div>
+
+
+                        <div class="risk-factors">
+
+                            <h4>
+                                Important Factors
+                            </h4>
+
+
+                            <div class="factor">
+
+                                <div class="factor-info">
+
+                                    <span>
+                                        Medication adherence
+                                    </span>
+
+                                    <strong>92%</strong>
+
+                                </div>
+
+                                <div class="progress-bar">
+
+                                    <div
+                                        class="progress-value green-progress"
+                                        style="width:92%"
+                                    ></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="factor">
+
+                                <div class="factor-info">
+
+                                    <span>
+                                        Current medical reports
+                                    </span>
+
+                                    <strong>84%</strong>
+
+                                </div>
+
+                                <div class="progress-bar">
+
+                                    <div
+                                        class="progress-value blue-progress"
+                                        style="width:84%"
+                                    ></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="factor">
+
+                                <div class="factor-info">
+
+                                    <span>
+                                        Medication interaction
+                                    </span>
+
+                                    <strong>76%</strong>
+
+                                </div>
+
+                                <div class="progress-bar">
+
+                                    <div
+                                        class="progress-value orange-progress"
+                                        style="width:76%"
+                                    ></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="explainable-note">
+
+                                <i class="bi bi-lightbulb"></i>
+
+                                <span>
+                                    AI highlights the factors that
+                                    contributed to the patient's
+                                    current risk assessment.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Quick Actions -->
+
+                <div class="dashboard-card quick-actions-card">
+
+
+                    <div class="card-header">
+
+                        <div class="card-title">
+
+                            <div class="card-title-icon purple-bg">
+
+                                <i class="bi bi-lightning-charge-fill"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h3>Quick Actions</h3>
+
+                                <p>
+                                    Frequently used tools
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="actions-grid">
+
+
+                        <a href="#" class="quick-action">
+
+                            <div class="action-icon blue">
+
+                                <i class="bi bi-person-plus-fill"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong>Add Patient</strong>
+
+                                <small>
+                                    Register new patient
+                                </small>
+
+                            </div>
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+
+                        <a href="#" class="quick-action">
+
+                            <div class="action-icon purple">
+
+                                <i class="bi bi-file-earmark-arrow-up-fill"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong>Analyze Report</strong>
+
+                                <small>
+                                    Upload medical report
+                                </small>
+
+                            </div>
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+
+                        <a href="#" class="quick-action">
+
+                            <div class="action-icon orange">
+
+                                <i class="bi bi-shield-check"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong>Check Interaction</strong>
+
+                                <small>
+                                    Analyze medicines
+                                </small>
+
+                            </div>
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+
+                        <a href="#" class="quick-action">
+
+                            <div class="action-icon green">
+
+                                <i class="bi bi-capsule-pill"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong>Medication Review</strong>
+
+                                <small>
+                                    Review patient medicines
+                                </small>
+
+                            </div>
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ==============================
+                 PATIENTS TABLE
+            =============================== -->
+
+            <div class="dashboard-card patients-card">
+
+
+                <div class="card-header">
+
+
+                    <div class="card-title">
+
+                        <div class="card-title-icon green-bg">
+
+                            <i class="bi bi-people-fill"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Recent Patients</h3>
+
+                            <p>
+                                Latest patient activity
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <a href="#" class="view-all">
+                        View All
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="patient-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Patient</th>
+
+                                <th>Patient ID</th>
+
+                                <th>Last Visit</th>
+
+                                <th>Risk Level</th>
+
+                                <th>Adherence</th>
+
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="patient-info">
+
+                                        <div class="patient-avatar">
+                                            AS
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                Amit Sharma
+                                            </strong>
+
+                                            <small>
+                                                42 yrs · Male
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    PT-1024
+                                </td>
+
+                                <td>
+                                    04 Oct 2026
+                                </td>
+
+                                <td>
+
+                                    <span class="risk-badge low">
+                                        Low
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <strong>94%</strong>
+
+                                </td>
+
+                                <td>
+
+                                    <button class="table-action">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="patient-info">
+
+                                        <div class="patient-avatar purple-avatar">
+                                            PN
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                Priya Nair
+                                            </strong>
+
+                                            <small>
+                                                36 yrs · Female
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    PT-1021
+                                </td>
+
+                                <td>
+                                    03 Oct 2026
+                                </td>
+
+                                <td>
+
+                                    <span class="risk-badge medium">
+                                        Moderate
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <strong>81%</strong>
+
+                                </td>
+
+                                <td>
+
+                                    <button class="table-action">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="patient-info">
+
+                                        <div class="patient-avatar orange-avatar">
+                                            RK
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                Rajesh Kumar
+                                            </strong>
+
+                                            <small>
+                                                58 yrs · Male
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    PT-1018
+                                </td>
+
+                                <td>
+                                    02 Oct 2026
+                                </td>
+
+                                <td>
+
+                                    <span class="risk-badge high">
+                                        High
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <strong>68%</strong>
+
+                                </td>
+
+                                <td>
+
+                                    <button class="table-action">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="patient-info">
+
+                                        <div class="patient-avatar">
+                                            SM
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                Sneha Mehta
+                                            </strong>
+
+                                            <small>
+                                                29 yrs · Female
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    PT-1015
+                                </td>
+
+                                <td>
+                                    01 Oct 2026
+                                </td>
+
+                                <td>
+
+                                    <span class="risk-badge low">
+                                        Low
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <strong>97%</strong>
+
+                                </td>
+
+                                <td>
+
+                                    <button class="table-action">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ==============================
+                 HOSPITAL OVERVIEW
+            =============================== -->
+
+            <div class="bottom-grid">
+
+
+                <!-- Bed Management -->
+
+                <div class="dashboard-card mini-dashboard-card">
+
+
+                    <div class="card-header">
+
+                        <div class="card-title">
+
+                            <div class="card-title-icon blue-bg">
+
+                                <i class="bi bi-hospital"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h3>Hospital Beds</h3>
+
+                                <p>
+                                    Current availability
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <span class="live-status">
+                            <span></span>
+                            Live
+                        </span>
+
+                    </div>
+
+
+                    <div class="bed-overview">
+
+                        <div class="bed-stat">
+
+                            <strong>126</strong>
+
+                            <span>Total Beds</span>
+
+                        </div>
+
+
+                        <div class="bed-stat">
+
+                            <strong class="available">
+                                35
+                            </strong>
+
+                            <span>Available</span>
+
+                        </div>
+
+
+                        <div class="bed-stat">
+
+                            <strong class="occupied">
+                                91
+                            </strong>
+
+                            <span>Occupied</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="bed-progress">
+
+                        <div
+                            class="bed-progress-fill"
+                            style="width:72%"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="bed-footer">
+
+                        <span>
+                            72% occupancy
+                        </span>
+
+                        <a href="#">
+                            Manage Beds
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Ambulance -->
+
+                <div class="dashboard-card mini-dashboard-card">
+
+
+                    <div class="card-header">
+
+                        <div class="card-title">
+
+                            <div class="card-title-icon red-bg">
+
+                                <i class="bi bi-truck-front-fill"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h3>Ambulance Status</h3>
+
+                                <p>
+                                    Emergency fleet
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="ambulance-list">
+
+
+                        <div class="ambulance-item">
+
+                            <div class="ambulance-icon">
+                                <i class="bi bi-truck-front"></i>
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    AMB-021
+                                </strong>
+
+                                <small>
+                                    Emergency Unit
+                                </small>
+
+                            </div>
+
+                            <span class="ambulance-status available-status">
+                                Available
+                            </span>
+
+                        </div>
+
+
+                        <div class="ambulance-item">
+
+                            <div class="ambulance-icon">
+                                <i class="bi bi-truck-front"></i>
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    AMB-018
+                                </strong>
+
+                                <small>
+                                    Patient Transport
+                                </small>
+
+                            </div>
+
+                            <span class="ambulance-status busy-status">
+                                On Route
+                            </span>
+
+                        </div>
+
+
+                        <div class="ambulance-item">
+
+                            <div class="ambulance-icon">
+                                <i class="bi bi-truck-front"></i>
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    AMB-015
+                                </strong>
+
+                                <small>
+                                    Emergency Unit
+                                </small>
+
+                            </div>
+
+                            <span class="ambulance-status available-status">
+                                Available
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Medication Adherence -->
+
+                <div class="dashboard-card mini-dashboard-card">
+
+
+                    <div class="card-header">
+
+                        <div class="card-title">
+
+                            <div class="card-title-icon orange-bg">
+
+                                <i class="bi bi-capsule"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h3>Medication Adherence</h3>
+
+                                <p>
+                                    Patient compliance
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="adherence-score">
+
+                        <div>
+
+                            <strong>87%</strong>
+
+                            <span>Overall</span>
+
+                        </div>
+
+                        <div class="adherence-icon">
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="adherence-bar">
+
+                        <div
+                            class="adherence-fill"
+                            style="width:87%"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="adherence-footer">
+
+                        <span>
+                            <i class="bi bi-arrow-up"></i>
+                            5.4% from last week
+                        </span>
+
+                        <a href="#">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Footer -->
+
+            <footer class="dashboard-footer">
+
+                <span>
+                    © 2026 MedInsight AI
+                </span>
+
+                <span>
+                    Explainable Clinical Decision Support System
+                </span>
+
+            </footer>
+
+
+        </section>
+
+    </main>
+
+
+
+    <!-- Bootstrap JS -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <!-- Custom JS -->
+
+    <script src="../js/script.js"></script>
+
+</body>
+
+</html>

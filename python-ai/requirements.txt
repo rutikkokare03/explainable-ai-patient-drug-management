@@ -1,0 +1,9 @@
+# Populated in Phase 8 (FastAPI service setup).
+# Planned packages:
+# fastapi
+# uvicorn
+# pandas
+# numpy
+# scikit-learn
+# shap
+# joblib
